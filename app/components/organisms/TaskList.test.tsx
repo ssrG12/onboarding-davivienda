@@ -1,16 +1,15 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import TaskList from './TaskList';
 
 describe('TaskList', () => {
-  it('renders a list of tasks', () => {
-    const tasks = [
-      { id: 1, text: 'Task 1' },
-      { id: 2, text: 'Task 2' },
-    ];
+  it('removes a task when delete is clicked', () => {
+    const tasks = [{ id: 1, text: 'Task 1' }];
+    const onDelete = jest.fn();
 
-    render(<TaskList tasks={tasks} />);
+    render(<TaskList tasks={tasks} onDelete={onDelete} />);
 
-    expect(screen.getByText('Task 1')).toBeInTheDocument();
-    expect(screen.getByText('Task 2')).toBeInTheDocument();
+    fireEvent.click(screen.getByText('Delete'));
+
+    expect(onDelete).toHaveBeenCalledWith(1);
   });
 });
