@@ -2,7 +2,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import TaskList from './TaskList';
 
 describe('TaskList', () => {
-  it('removes a task when delete is clicked', () => {
+  it('renders and deletes a task correctly', () => {
     const tasks = [{ id: 1, text: 'Task 1' }];
     const onDelete = jest.fn();
 
