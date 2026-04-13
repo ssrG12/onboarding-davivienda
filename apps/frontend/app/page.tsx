@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Input from './components/atoms/Input';
 import Button from './components/atoms/Button';
 import TaskList from './components/organisms/TaskList';
@@ -14,26 +14,37 @@ export default function Home() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [text, setText] = useState('');
 
-  useEffect(() => {
-    const storedTasks = localStorage.getItem('tasks');
-    if (storedTasks) {
-      setTasks(JSON.parse(storedTasks));
-    }
-  }, []);
-
-  useEffect(() => {
-    localStorage.setItem('tasks', JSON.stringify(tasks));
-  }, [tasks]);
-
-  const addTask = () => {
-    if (!text) return;
-
-    setTasks([...tasks, { id: Date.now(), text }]);
-    setText('');
+  const fetchTasks = async () => {
+    const res = await fetch('http://localhost:3001/api/tasks');
+    const data = await res.json();
+    setTasks(data);
   };
 
-  const deleteTask = (id: number) => {
-    setTasks(tasks.filter((task) => task.id !== id));
+  useEffect(() => {
+    fetchTasks();
+  }, []);
+
+  const addTask = async () => {
+    if (!text) return;
+
+    await fetch('http://localhost:3001/api/tasks', {
+      method: 'POST',
+      body: JSON.stringify({ text }),
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    });
+
+    setText('');
+    fetchTasks(); // recargar
+  };
+
+  const deleteTask = async (id: number) => {
+    await fetch(`http://localhost:3001/api/tasks/${id}`, {
+      method: 'DELETE',
+    });
+
+    fetchTasks();
   };
 
   return (
