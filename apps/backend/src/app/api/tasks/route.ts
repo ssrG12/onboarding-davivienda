@@ -1,3 +1,28 @@
+/**
+ * @openapi
+ * /api/tasks:
+ *   get:
+ *     summary: Get all tasks
+ *     responses:
+ *       200:
+ *         description: List of tasks
+ *
+ *   post:
+ *     summary: Create a new task
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               text:
+ *                 type: string
+ *     responses:
+ *       200:
+ *         description: Created task
+ */
+
 import { NextResponse } from 'next/server';
 import { getTasks, addTask } from '../../../application/task.service';
 

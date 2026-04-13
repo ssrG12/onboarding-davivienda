@@ -1,3 +1,19 @@
+/**
+ * @openapi
+ * /api/tasks/{id}:
+ *   delete:
+ *     summary: Delete a task
+ *     parameters:
+ *       - name: id
+ *         in: path
+ *         required: true
+ *         schema:
+ *           type: number
+ *     responses:
+ *       200:
+ *         description: Task deleted
+ */
+
 import { NextResponse } from 'next/server';
 import { deleteTask } from '../../../../application/task.service';
 
